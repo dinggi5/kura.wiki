@@ -30,10 +30,11 @@ npm run check
 [`scripts/check.mjs`](https://github.com/dinggi5/kura/blob/main/scripts/check.mjs)가 아래 순서를 일괄 실행하며, GitHub Actions([`.github/workflows/check.yml`](https://github.com/dinggi5/kura/blob/main/.github/workflows/check.yml))가 PR과 `main` 푸시마다 동일한 검사를 macOS 러너에서 실행합니다.
 
 1. **핵심 문서 검사**: `README.md` · `README.en.md` · `CONTRIBUTING.md` · `SECURITY.md` 상대 링크·앵커 존재 여부 및 깨진 CommonMark `**` 구문 검사
-2. **프런트엔드 빌드**: `npm run build` (`tsc --noEmit` · `vite build`)
-3. **`kura-shared` · `kura-mcp`**: 각 크레이트 `cargo clippy --locked --all-targets -- -D warnings` · `cargo test --locked`
-4. **사이드카 및 `.mcpb` 검증**: `scripts/build-sidecars.sh` · `scripts/build-mcpb.sh` (소스 신선도 및 확장 번들 무결성 검사)
-5. **`src-tauri`**: `cargo clippy --locked --all-targets -- -D warnings` · `cargo test --locked`
+2. **디자인 규칙 검사**: `scripts/check-design.mjs` AST 검사로 3단계 글자 크기(`text-sm` · `text-md` · `text-lg` + `text-hero`), 라이트·다크 시맨틱 토큰 동기화, 팔레트 색상·목록 구분선(`divide-y`/`x`) 금지 강제
+3. **프런트엔드 빌드**: `npm run build` (`tsc` · `vite build`)
+4. **`kura-shared` · `kura-mcp`**: 각 크레이트 `cargo clippy --locked --all-targets -- -D warnings` · `cargo test --locked`
+5. **사이드카 및 `.mcpb` 검증**: `scripts/build-sidecars.sh` · `scripts/build-mcpb.sh` (소스 신선도 및 확장 번들 무결성 검사)
+6. **`src-tauri`**: `cargo clippy --locked --all-targets -- -D warnings` · `cargo test --locked`
 
 실제 외부 RPC 네트워크가 필요한 통합 테스트는 `#[ignore]`로 분리되어 있으며 `cargo test -- --ignored`로 별도 실행합니다.
 
