@@ -31,7 +31,7 @@ npm run check
 
 1. **핵심 문서 검사**: `README.md` · `README.en.md` · `CONTRIBUTING.md` · `SECURITY.md` 상대 링크·앵커 존재 여부 및 깨진 CommonMark `**` 구문 검사
 2. **프런트엔드 빌드**: `npm run build` (`tsc --noEmit` · `vite build`)
-3. **`kura-mcp`**: `cargo clippy --locked --all-targets -- -D warnings` · `cargo test --locked`
+3. **`kura-shared` · `kura-mcp`**: 각 크레이트 `cargo clippy --locked --all-targets -- -D warnings` · `cargo test --locked`
 4. **사이드카 및 `.mcpb` 검증**: `scripts/build-sidecars.sh` · `scripts/build-mcpb.sh` (소스 신선도 및 확장 번들 무결성 검사)
 5. **`src-tauri`**: `cargo clippy --locked --all-targets -- -D warnings` · `cargo test --locked`
 
@@ -59,7 +59,7 @@ npm run check
 
 ### 릴리스 무결성 규칙
 - **서명 키 로컬 격리**: Apple Developer ID 인증서와 Tauri minisign 업데이터 개인키는 GitHub Actions 시크릿에 올리지 않고 로컬 Mac에만 보관합니다.
-- **버전 일치 강제**: `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `kura-mcp/Cargo.toml`, `mcpb/manifest.json`의 버전이 하나라도 다르면 빌드를 중단합니다.
+- **버전·잠금 일치 강제**: `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `kura-mcp/Cargo.toml`, `packages/kura-shared/Cargo.toml`, `mcpb/manifest.json`의 버전 및 세 크레이트 `Cargo.lock` 정합성이 하나라도 어긋나면 빌드를 중단합니다.
 - **자격증명 격리**: 컴파일(`npm` · `cargo`)은 서명 자격증명 없이 먼저 수행하고, 서명·공증 단계에만 자격증명을 주입합니다.
 - **업데이터 자산 대조**: `Kura.app.tar.gz`의 minisign 서명 키 ID가 앱에 내장된 공개키와 일치하는지 확인하고, 게시 후 업로드된 5종 자산을 다시 내려받아 로컬 산출물과 바이트 단위로 대조합니다.
 - **공식 배포 채널**: [GitHub Releases](https://github.com/dinggi5/kura/releases)와 Homebrew tap([`dinggi5/homebrew-tap`](https://github.com/dinggi5/homebrew-tap)) 두 곳뿐입니다.
