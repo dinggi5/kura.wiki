@@ -11,7 +11,7 @@ Kura는 **macOS에서 AI 에이전트가 Base 네트워크 USDC로 안전하게 
 | 영역 | 주요 계획 |
 | :--- | :--- |
 | **Base 단일화 (완료)** | 기존 Arc 네트워크 지원 및 직접 제출 경로를 제거하고 Base(Mainnet · Sepolia) 전용으로 단순화했습니다. 기존 Arc 설정 파일은 Base Sepolia로 안전하게 폴백하며 전환 안내를 제공합니다([#4](https://github.com/dinggi5/kura/issues/4)). |
-| **한도 안전 보강** | 체인 공통이던 건당·일일·자율 한도를 네트워크별로 분리하고, Base 메인넷에서 무제한(`0`) 설정을 차단합니다. 보내기 화면 남은 한도 소수점 표기도 정확히 맞춥니다. |
+| **한도 안전 · 결제 안정성 보강 (완료)** | 건당·일일·자율 한도를 네트워크별로 분리하고 Base 메인넷의 무제한(`0`) 저장·결제를 차단했으며, 보내기 화면 보유액·남은 한도를 반올림 없이 표기하도록 개선했습니다([#8](https://github.com/dinggi5/kura/issues/8)). 승인 요청 회수·거부 안정성, 거래 내역 단일 읽기·소유자 보호·정산 유실 방지, CLI·MCP 표기 및 조회 상한(200건) 보강도 함께 완료했습니다([#21](https://github.com/dinggi5/kura/issues/21)·[#22](https://github.com/dinggi5/kura/issues/22)·[#23](https://github.com/dinggi5/kura/issues/23)·[#24](https://github.com/dinggi5/kura/issues/24)·[#25](https://github.com/dinggi5/kura/issues/25)). |
 | **코드 주석 · 모듈화 (완료)** | 공개 저장소 코드 주석을 «왜» 중심의 간결한 문장으로 정리하고([#5](https://github.com/dinggi5/kura/issues/5)), 공용 정책을 독립 공유 크레이트(`packages/kura-shared`)로 분리하며 전체 비테스트 소스 파일을 400줄 이하 책임별 하위 모듈로 분할했습니다([#6](https://github.com/dinggi5/kura/issues/6)). |
 | **절제형 디자인 시스템** | 3단계 타이포그래피(`text-sm`/`md`/`lg` + 잔액 `text-hero`), 2색 의미 토큰 + 회색 위계, 구분선 없는 여백 레이아웃, 큰 창 아이콘 레일 구조, 그리고 `npm run check` 디자인 규칙 자동 검사를 도입합니다. |
 
