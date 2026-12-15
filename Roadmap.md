@@ -10,7 +10,7 @@ Kura는 **macOS에서 AI 에이전트가 Base 네트워크 USDC로 안전하게 
 
 | 영역 | 주요 계획 |
 | :--- | :--- |
-| **Base 단일화** | 기존 Arc 네트워크 지원(`arc_direct.rs` · `native_is_usdc` 분기 · 설정 항목)을 제거하고 Base(Mainnet · Sepolia)에 집중합니다. 기존 Arc 설정 파일은 Base로 안전하게 폴백합니다. |
+| **Base 단일화 (완료)** | 기존 Arc 네트워크 지원 및 직접 제출 경로를 제거하고 Base(Mainnet · Sepolia) 전용으로 단순화했습니다. 기존 Arc 설정 파일은 Base Sepolia로 안전하게 폴백하며 전환 안내를 제공합니다([#4](https://github.com/dinggi5/kura/issues/4)). |
 | **한도 안전 보강** | 체인 공통이던 건당·일일·자율 한도를 네트워크별로 분리하고, Base 메인넷에서 무제한(`0`) 설정을 차단합니다. 보내기 화면 남은 한도 소수점 표기도 정확히 맞춥니다. |
 | **코드 모듈화 · 정리** | 400줄을 초과하는 대형 Rust·TypeScript 파일(`ipc.rs`, `flow.rs`, `transfer.rs`, `history.rs`, `SettingsScreen.tsx` 등)을 책임별 하위 모듈로 분할하고, `shared/policy.rs`를 독립 공유 크레이트로 정리합니다. |
 | **절제형 디자인 시스템** | 3단계 타이포그래피(`text-sm`/`md`/`lg` + 잔액 `text-hero`), 2색 의미 토큰 + 회색 위계, 구분선 없는 여백 레이아웃, 큰 창 아이콘 레일 구조, 그리고 `npm run check` 디자인 규칙 자동 검사를 도입합니다. |

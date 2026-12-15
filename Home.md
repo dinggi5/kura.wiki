@@ -12,7 +12,7 @@
 
 ### 시스템 구조 · 결제
 - [**시스템 아키텍처 & 신뢰 경계**](Architecture) — 지갑(`Kura.app`) · 어댑터(`kura-mcp` · `kura-cli`) 프로세스 분리, 결제 수명주기, 코드베이스 지도 및 `~/.jigap/` 파일 명세
-- [**x402 결제 · 정산**](x402-Payment-and-Settlement) — Base USDC EIP-3009(`transferWithAuthorization`) 서명, 페이실리테이터 정산, 리다이렉트 차단, `x402_resubmit` 및 온체인 확정·환불 규칙
+- [**x402 결제 · 정산**](x402-Payment-and-Settlement) — Base USDC EIP-3009(`transferWithAuthorization`) 서명, 페이실리테이터 정산, 리다이렉트 차단 및 온체인 확정·환불 규칙
 
 ### 보안 · 개발 · 배포
 - [**보안 모델 · 방어 계층 · 한계**](Security-Model) — 주체별 위협 모델, Argon2id + AES-256-GCM 암호화, 한도·긴급 잠금·자율 결제 가드, 배포본 서명·업데이트 무결성 및 현재 남아 있는 한계
@@ -36,7 +36,7 @@
 | 항목 | 현황 |
 | :--- | :--- |
 | **지원&nbsp;플랫폼** | Apple Silicon Mac (macOS 11 이상 · Developer ID 서명 · Apple 공증 · Homebrew Cask / DMG) |
-| **결제&nbsp;표준** | `x402` · Base USDC (EIP-3009 · 페이실리테이터 가스 대납) — 기존 Arc 지원은 다음 마이너 버전에서 종료하고 Base로 단일화 예정 |
-| **AI&nbsp;연결&nbsp;·&nbsp;CLI** | MCP 도구 7종 (`kura-mcp`), Claude 데스크톱(`.mcpb`) · Claude Code 원클릭 연결, 터미널 CLI (`kura`) 동봉 |
-| **자동&nbsp;검증** | `npm run check` (`tsc --noEmit` · Rust `clippy -D warnings` · 오프라인 단위 테스트 372건 · 문서 검사) |
+| **결제&nbsp;표준** | `x402` · Base USDC (EIP-3009 · 페이실리테이터 가스 대납) |
+| **AI&nbsp;연결&nbsp;·&nbsp;CLI** | MCP 도구 6종 (`kura-mcp`), Claude 데스크톱(`.mcpb`) · Claude Code 원클릭 연결, 터미널 CLI (`kura`) 동봉 |
+| **자동&nbsp;검증** | `npm run check` (`tsc --noEmit` · Rust `clippy -D warnings` · 오프라인 단위 테스트 347건 · 문서 검사) |
 | **라이선스** | [MIT License](https://github.com/dinggi5/kura/blob/main/LICENSE) |

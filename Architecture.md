@@ -14,14 +14,13 @@ Kura는 <strong>판매자·AI와 통신하는 어댑터 프로세스(<code>kura-
  AI 에이전트 ──stdio MCP──▶ kura-mcp / kura-cli (Rust)     ~/.jigap/ (파일 IPC)       Kura.app (Tauri: Rust + React)
                            · HTTP · 402 파싱 · 재요청     ──payment_request.json──▶  · 키 파생 · 암호화 보관 · 서명
                            · 키 없음, 비밀번호 없음       ◀──payment_result.json───  · 한도 · 긴급 잠금 · 자율 결제
-                           · 리다이렉트 가드 · 파일 저장   ──approvals/*.proof─────▶  · 승인 창(사람) · 내역 · 정산 확정
-                                                          ◀──app_alive.json────────  · 입금 탐지 · 직접 송금 · 자동 업데이트
+                           · 리다이렉트 가드 · 파일 저장   ◀──app_alive.json────────  · 입금 탐지 · 직접 송금 · 자동 업데이트
 ```
 
 | 프로세스 | 위치 | 맡는 일 | 구조적으로 못 하는 일 |
 | :--- | :--- | :--- | :--- |
 | **GUI 지갑 (`Kura.app`)** | [`src-tauri/`](https://github.com/dinggi5/kura/tree/main/src-tauri) + [`src/`](https://github.com/dinggi5/kura/tree/main/src) | 키 파생·암호화 저장, 한도·잠금·자율 결제 판정, EIP-3009 서명 및 직접 송금, 승인 창 표시, 입금 탐지, 온체인 정산 확정, 인앱 업데이트 검증 | x402 판매 서버에 직접 HTTP 요청을 보내지 않습니다 |
-| **어댑터 (`kura-mcp` · `kura-cli`)** | [`kura-mcp/`](https://github.com/dinggi5/kura/tree/main/kura-mcp) | AI stdio MCP 통신 및 CLI 명령 처리, 판매자 HTTP 요청·402 조건 해석·재요청, 리다이렉트 차단, 응답 파일 저장, `x402_resubmit`, ERC-8004 조회 | 지갑 개인키·비밀번호를 본 적이 없으며, 한도·잠금·승인을 우회할 수 없습니다 |
+| **어댑터 (`kura-mcp` · `kura-cli`)** | [`kura-mcp/`](https://github.com/dinggi5/kura/tree/main/kura-mcp) | AI stdio MCP 통신 및 CLI 명령 처리, 판매자 HTTP 요청·402 조건 해석·재요청, 리다이렉트 차단, 응답 파일 저장, ERC-8004 조회 | 지갑 개인키·비밀번호를 본 적이 없으며, 한도·잠금·승인을 우회할 수 없습니다 |
 
 두 Rust 크레이트는 [`shared/policy.rs`](https://github.com/dinggi5/kura/blob/main/shared/policy.rs)를 공통 정책 모듈로 함께 컴파일합니다. `~/.jigap/`의 체인 선택, 계정 정규화, 데이터 파일 이름 규칙, 사용자 지정 RPC, 내역 형식, URL 마스킹을 한 곳에서 정의해 두 프로세스가 체인이나 계정을 다르게 해석하는 사고를 막습니다.
 
@@ -75,7 +74,7 @@ sequenceDiagram
 | :--- | :--- | :--- |
 | **데스크톱 앱 코어** | Tauri 2 · Rust (`src-tauri/`) | 키 암호화(Argon2id + AES-256-GCM), 한도·잠금·자율 결제, EIP-3009 서명, 직접 송금, 입금 탐지, 온체인 확인, 자동 업데이트 |
 | **UI 프런트엔드** | React 19 · TypeScript · Tailwind CSS 4 · Vite (`src/`) | 메뉴바 팝오버 및 큰 창 화면, 결제 승인 모달, 내역·설정·AI 연결 |
-| **MCP · CLI 어댑터** | Rust · `rmcp` · `reqwest` (`kura-mcp/`) | MCP 서버(`kura-mcp`) 및 터미널 CLI(`kura`), 402 해석, 리다이렉트 가드, `x402_resubmit`, ERC-8004 조회 |
+| **MCP · CLI 어댑터** | Rust · `rmcp` · `reqwest` (`kura-mcp/`) | MCP 서버(`kura-mcp`) 및 터미널 CLI(`kura`), 402 해석, 리다이렉트 가드, ERC-8004 조회 |
 | **공유 정책** | Rust (`shared/policy.rs`) | `~/.jigap/` 파일 명명, 체인·계정 정규화, 결제 시도 기록 규격 |
 | **EVM 라이브러리** | `alloy` 2.x | BIP-39 니모닉 파생, EIP-712/EIP-3009 서명, ERC-20 잔액 조회·송금, JSON-RPC |
 
@@ -98,7 +97,7 @@ kura/
 │   └── update.rs               minisign 서명 검증 인앱 업데이트 게이트
 ├── kura-mcp/src/               MCP 서버 & CLI 어댑터
 │   ├── main.rs, bin/kura.rs    MCP stdio 엔트리포인트 · 터미널 CLI
-│   ├── flow.rs, x402.rs        402 조건 선택, 결제 요청, 리다이렉트 가드, resubmit
+│   ├── flow.rs, x402.rs        402 조건 선택, 결제 요청, 리다이렉트 가드
 │   ├── payment.rs, fetch.rs    IPC 대기·시도 기록 조회, 안전한 파일 저장
 │   └── erc8004.rs              온체인 ERC-8004 에이전트 조회
 └── shared/policy.rs            GUI · MCP 공용 파일·체인·계정 정책
@@ -116,7 +115,6 @@ kura/
 | `settings.json` | GUI → MCP | 선택 체인(`chain_id`), 한도 설정, 사용자 지정 RPC, 언어, ERC-8004 조회 스위치 |
 | `payment_request.json` / `payment_result.json` | MCP ↔ GUI | 단일 결제 요청 및 서명 결과 |
 | `approvals/<id>.json` | GUI → MCP | 결제 시도 상태(`sending` → `done` / `failed` / `unknown`) — 타임아웃 경합 차단 |
-| `approvals/<id>.proof.json` | MCP | `x402_resubmit`용 결제 증명 재료 |
 | `app_alive.json` / `mcp_alive.json` | 상호 | 하트비트(앱 실행 상태·AI 연결 배지 표시) |
 | `history[-<체인>][-a<계정>].json` | GUI → MCP | 결제·송금·차단·입금 감사 로그(오래된 기록은 `.archive.jsonl` 보관) |
 | `deposits[-<체인>][-a<계정>].json` | GUI | 입금 탐지 커서 및 조회 상태 |
@@ -129,7 +127,7 @@ kura/
 ## 5. 현재 지원 범위 및 구조적 제약
 
 - **운영체제**: Apple Silicon Mac (macOS 11 이상) 전용입니다.
-- **네트워크 방향**: Base 메인넷 및 Base Sepolia 테스트넷 중심입니다. 기존 Arc 네트워크 지원은 `0.6`에서 제거해 Base 전용으로 단순화할 예정입니다([로드맵](Roadmap)).
+- **지원 네트워크**: Base 메인넷(`8453`)과 Base Sepolia 테스트넷(`84532`) 전용입니다. 기존 설정에 지원 종료된 Arc 체인이 남아 있으면 Base Sepolia로 안전하게 폴백하고 이전 Arc RPC를 무시합니다.
 - **네트워크 통신 대상**: 앱이 스스로 연결하는 외부 서버는 ① 설정된 RPC 서버, ② AI가 호출한 `x402` 대상 서버, ③ GitHub 업데이트 확인(설정에서 끌 수 있음) 세 곳뿐이며 분석·텔레메트리 코드는 없습니다.
 - **정산 확인 범위**: `confirm.rs`는 최근 7일 이내의 미확정 기록을 주기적으로 체인에서 확인합니다.
 
