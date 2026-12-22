@@ -8,14 +8,14 @@
 ## 문서 안내
 
 ### 개요 · 로드맵
-- [**로드맵 및 향후 계획**](Roadmap) — Base 단일화, 핵심 모듈 분할 및 절제형 디자인 시스템 개편, 차세대 보안 계층 및 AI 예산 위임장 도입 계획
+- [**로드맵 및 향후 계획**](Roadmap) — Base 단일화, 차세대 보안 계층·AI 예산 위임장(`v0.7`), 키체인 무결성·무서버 결제 검증기(`v0.8`), 그리고 향후 `v0.9` 및 장기 계획
 
 ### 시스템 구조 · 결제
-- [**시스템 아키텍처 & 신뢰 경계**](Architecture) — 지갑(`Kura.app`) · 어댑터(`kura-mcp` · `kura-cli`) 프로세스 분리, 결제 수명주기, 코드베이스 지도 및 `~/.jigap/` 파일 명세
-- [**x402 결제 · 정산**](x402-Payment-and-Settlement) — Base USDC EIP-3009(`transferWithAuthorization`) 서명, 페이실리테이터 정산, 리다이렉트 차단 및 온체인 확정·환불 규칙
+- [**시스템 아키텍처 & 신뢰 경계**](Architecture) — 지갑(`Kura.app`) · 어댑터(`kura-mcp` · `kura-cli`) 프로세스 분리, 결제 수명주기, 코드베이스 지도 및 로컬 데이터 파일 명세
+- [**x402 결제 · 정산**](x402-Payment-and-Settlement) — Base USDC EIP-3009(`transferWithAuthorization`) 서명, 페이실리테이터 정산, 리다이렉트 차단, 응답 캐시, 조달 영수증 및 온체인 확정·환불 규칙
 
 ### 보안 · 개발 · 배포
-- [**보안 모델 · 방어 계층 · 한계**](Security-Model) — 주체별 위협 모델, Argon2id + AES-256-GCM 암호화, 한도·긴급 잠금·자율 결제 가드, 배포본 서명·업데이트 무결성 및 현재 남아 있는 한계
+- [**보안 모델 · 방어 계층 · 한계**](Security-Model) — 주체별 위협 모델, Argon2id + AES-256-GCM 암호화, 설정 봉인(`seal`)과 macOS 키체인 기준점, 상시 안전장치 4종, 서명 전 시뮬레이션 및 현재 남아 있는 한계
 - [**개발 · CI 검증 · 배포 및 서명**](Build-and-Release) — `npm run check` 파이프라인, macOS Developer ID 서명·Apple 공증, Homebrew Cask 및 MCP 레지스트리 발행 절차
 
 ---
@@ -31,12 +31,13 @@
 
 ---
 
-## 현재 구성 요약
+## 현재 구성 요약 (`v0.8.0`)
 
 | 항목 | 현황 |
 | :--- | :--- |
 | **지원&nbsp;플랫폼** | Apple Silicon Mac (macOS 11 이상 · Developer ID 서명 · Apple 공증 · Homebrew Cask / DMG) |
 | **결제&nbsp;표준** | `x402` · Base USDC (EIP-3009 · 페이실리테이터 가스 대납) |
-| **AI&nbsp;연결&nbsp;·&nbsp;CLI** | MCP 도구 6종 (`kura-mcp`), Claude 데스크톱(`.mcpb`) · Claude Code 원클릭 연결, 터미널 CLI (`kura`) 동봉 |
-| **자동&nbsp;검증** | `npm run check` (`tsc --noEmit` · Rust `clippy -D warnings` · 오프라인 단위 테스트 347건 · 문서 검사) |
+| **AI&nbsp;연결&nbsp;·&nbsp;CLI** | MCP 도구 6종 (`kura-mcp`), Antigravity · Claude Code · Codex 원클릭 연결(에이전트별 서명 키), Claude 데스크톱(`.mcpb`), 터미널 CLI (`kura`) 동봉 |
+| **결제&nbsp;검증&nbsp;·&nbsp;내보내기** | [무서버 Base 결제 검증기](https://dinggi5.github.io/kura/verify/) (정산·위임장·조달 영수증·SHA-256 브라우저 로컬 검증), 거래 CSV · 인쇄용 정산서 |
+| **자동&nbsp;검증** | `npm run check` (`tsc --noEmit` · 디자인 AST 규칙 · Rust `clippy -D warnings` · 전체 오프라인 단위 테스트 · Rust/JS 교차 벡터 검증 · 문서 검사) |
 | **라이선스** | [MIT License](https://github.com/dinggi5/kura/blob/main/LICENSE) |
