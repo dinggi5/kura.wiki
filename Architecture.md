@@ -78,8 +78,8 @@ sequenceDiagram
 
 | 계층 | 기술 | 역할 |
 | :--- | :--- | :--- |
-| **데스크톱 앱 코어** | Tauri 2 · Rust (`src-tauri/`) | 키 암호화(Argon2id + AES-256-GCM), 설정 봉인(`seal`)·키체인 기준점 v2(`security-framework`), 상시 위험 평가·온체인 시뮬레이션, 체인별 전역/자율 일일 한도·`(origin, pay_to)` 신뢰·AI 예산(`auto_per_tx`), 공식 5종+커스텀 연결, EIP-3009 서명·직접 송금, 입금 탐지, 정산 확정, CSV/정산서, 자동 업데이트 |
-| **UI 프런트엔드** | React 19 · TypeScript · Tailwind CSS 4 · Vite (`src/`) | 메뉴바 팝오버 및 큰 창(64px 레일), 결제 승인 모달(명시 허용 체크박스·IDN 경고), 주소록·허용 판매자·ERC-20 토큰·보조 통화, 내역·내보내기·검증 링크, AI 5종+커스텀 연결·추천 칩·첫 결제 안내 |
+| **데스크톱 앱 코어** | Tauri 2 · Rust (`src-tauri/`) | 키 암호화(Argon2id + AES-256-GCM), 설정 봉인(`seal`)·계정 0 서명 키체인 기준값(`AnchorV2`)·지갑 종속 HMAC 체크포인트(`HEAD_V2`)·Data Protection Keychain 우선 경로, 상시 위험 평가·온체인 시뮬레이션, 체인별 전역/자율 일일 한도·`(origin, pay_to)` 신뢰·AI 예산(`auto_per_tx`), 공식 5종+커스텀 연결 호환, EIP-3009 서명·직접 송금, 입금 탐지, 정산 확정, CSV/정산서, 자동 업데이트 |
+| **UI 프런트엔드** | React 19 · TypeScript · Tailwind CSS 4 · Vite (`src/`) | 420px 메뉴바 팝오버 및 큰 창 64px 흰 레일·스위스 그리드 2단 레이아웃(홈 · 거래 내역 · `x402 서비스` · AI 연결 · 설정 · 도움말 · 백업), 결제 승인 모달(명시 허용 체크박스·IDN 경고), 주소록·허용 판매자·ERC-20 토큰·보조 통화, 내역 인라인 상세·프로젝트별 내보내기·검증 링크 |
 | **MCP · CLI 어댑터** | Rust · `rmcp` · `reqwest` (`kura-mcp/`) | MCP 서버(`kura-mcp`, 도구 7종) 및 터미널 CLI(`kura`), 오프라인 카탈로그(`list_services` · `kura services`), 402 해석, 리다이렉트·`taint` 가드, 응답 캐시, 에이전트 요청·영수증 서명 및 `agents` 봉인 대조, ERC-8004 조회 |
 | **공유 정책** | Rust (`packages/kura-shared/`) | `~/.kura`/`~/.jigap` 경로 해석, 체인·계정·origin/IPv6/IDN 정규화, 공식 5종+`custom-<slug>` 에이전트·위임장(`auto_per_tx`)·영수증 규격, 오프라인 x402 카탈로그 7종, `taint`·내역·CSV·정산서·검증 링크 규격 |
 | **무서버 검증기** | 순수 JS · Web Crypto (`docs/verify/`) | 외부 의존성 없는 GitHub Pages 정적 페이지 — 브라우저에서 Base RPC 정산, EIP-191 위임장(v1·`auto_per_tx` 포함)·영수증 서명, 응답 SHA-256 직접 검증 |
@@ -87,14 +87,15 @@ sequenceDiagram
 
 ```text
 kura/
-├── src/                        React UI (팝오버 · 큰 창 · 승인 모달)
-│   ├── screens/                WalletScreen, SettingsScreen, ConnectScreen(5종+커스텀 · 추천 칩), HistoryScreen, HelpScreen, WelcomeTour
-│   ├── components/             PaymentApprovalModal, SendCard, ReceiveCard, BalanceCard, FirstPaymentHint, SealDialogs, SimulationPreview
-│   └── lib/                    chain.ts, dataDir.ts, catalog.ts, addressBook.ts, agents.ts, fiat.ts, seal.ts, sync.ts, i18n.ts
+├── src/                        React UI (420px 팝오버 · 큰 창 64px 레일 2단 레이아웃)
+│   ├── screens/                WalletScreen, WindowHome, HistoryScreen(4열·프로젝트 2단), ServicesScreen(x402 2단), ConnectScreen(2단·3종 기본+기타 AI), SettingsScreen, HelpScreen, BackupFlow, WelcomeTour
+│   ├── components/             WindowShell, RailPage, winBase/winWidgets, PaymentApprovalModal, SendCard, ReceiveCard, BalanceCard, FirstPaymentHint, SealDialogs, SimulationPreview
+│   └── lib/                    chain.ts, dataDir.ts, catalog.ts, services.ts, historyFormat.ts, historyGroups.ts, addressBook.ts, agents.ts, fiat.ts, seal.ts, sync.ts, i18n.ts
 ├── src-tauri/src/              Tauri Rust 코어 (macOS)
 │   ├── wallet/                 BIP-39 파생 · 다중 계정 · Argon2id + AES-256-GCM v4 AAD · accounts_sig
-│   ├── seal/, secure_store.rs  설정 봉인(seal.json), macOS 키체인 기준점, 정책 완화 시 세션 일괄 폐기
-│   ├── integrity.rs, finance/  장부·핀 키체인 논리 키 v2 무결성, 금융 작업 단일 게이트(FINANCE_GATE)
+│   ├── seal/, checkpoint_key.rs 설정 봉인(seal.json), AnchorV2 계정 0 서명 기준값, 지갑 종속 K_cp · HEAD_V2 HMAC-SHA256
+│   ├── secure_store.rs, integrity/ Data Protection Keychain 우선·배타 재생성, 장부·핀 무결성 및 동시 삭제 교차 차단
+│   ├── finance/, app_menu.rs   금융 작업 단일 게이트(FINANCE_GATE), 설정 하단 앱 종료 게이트 연동
 │   ├── agents/, agent_spend/   공식 5종+커스텀 키·위임장(auto_per_tx)·사용액 장부·재집계·복구
 │   ├── trusted/, limits/       신뢰 주소 및 x402 (origin, pay_to) 결합 판매자, 전역·자율 일일 한도
 │   ├── project/, session/      프로젝트 예산, 자율 결제 세션(zeroize)
@@ -154,7 +155,7 @@ kura/
 
 - **운영체제**: Apple Silicon Mac (macOS 11 이상) 전용입니다.
 - **지원 네트워크**: Base 메인넷(`8453`)과 Base Sepolia 테스트넷(`84532`) 전용입니다.
-- **오프라인 정적 카탈로그**: `list_services` · `kura services` · AI 예산 추천 칩은 내장된 7종 카탈로그를 오프라인으로 조회하며 외부 HTTP 요청을 보내지 않습니다.
+- **오프라인 정적 카탈로그 및 서비스 탐색**: 큰 창 좌측 레일의 `x402 서비스` 화면, `list_services`, `kura services`, AI 예산 추천 칩은 내장된 7종 카탈로그와 로컬 거래 기록만 오프라인으로 조회하며 외부 HTTP 요청을 보내지 않습니다.
 - **네트워크 통신 대상 (최대 넷뿐, 분석·텔레메트리·외부 CDN 없음)**:
   1. 설정된 **Base RPC 서버** (잔액·입금 탐지·시뮬레이션·송금·정산 확인·ERC-8004 조회)
   2. 사용자 또는 AI가 지정한 **`x402` 판매 서버** (`kura-mcp` 전용)

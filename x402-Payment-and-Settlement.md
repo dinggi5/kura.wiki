@@ -37,11 +37,11 @@ Base에서 Kura는 Circle USDC의 **EIP-3009 (`transferWithAuthorization`)** 오
 
 ---
 
-## 4. 검증된 x402 스타터 카탈로그 (오프라인 · 7종)
+## 4. 검증된 x402 스타터 카탈로그 (오프라인 · 7종) 및 서비스 탐색
 
-`v0.9.0`은 실제 HTTP `402` 라이브 검증(`2026-12-23` 기준)을 통과한 Base `x402` 예시 서비스 7종을 [`packages/kura-shared/src/catalog.rs`](https://github.com/dinggi5/kura/blob/main/packages/kura-shared/src/catalog.rs) 단일 정본으로 오프라인 내장합니다.
+실제 HTTP `402` 라이브 검증(`2026-12-23` 기준)을 통과한 Base `x402` 예시 서비스 7종을 [`packages/kura-shared/src/catalog.rs`](https://github.com/dinggi5/kura/blob/main/packages/kura-shared/src/catalog.rs) 단일 정본으로 오프라인 내장합니다.
 
-- **외부 통신 0건 · 자동 신뢰 없음**: 카탈로그 조회(MCP `list_services` · CLI `kura services` · AI 예산 허용 판매자 추천 칩 · 첫 결제 예시 프롬프트 안내)는 외부 HTTP 요청을 보내지 않으며, 목록에 있는 서비스라도 자동 신뢰·자동 승인 대상이 아닙니다.
+- **외부 통신 0건 · 자동 신뢰 없음**: 큰 창 좌측 레일의 `x402 서비스` 2단 탐색 화면(5개 카테고리 필터 · 복사용 AI 프롬프트 · 로컬 거래 기록 기반 «거래한 판매자» 집계)과 MCP `list_services` · CLI `kura services` · AI 예산 추천 칩 · 첫 결제 예시 프롬프트 안내는 모두 외부 HTTP 요청을 보내지 않으며, 목록에 있는 서비스라도 자동 신뢰·자동 승인 대상이 아닙니다.
 - **실제 가격은 402 응답 기준**: 아래 금액은 검증 시점 참고치이며, 실제 결제 전 402 응답과 Kura 승인 창의 금액·수취 주소를 직접 확인합니다.
 
 | 서비스 | 카테고리 | 네트워크 | 방식 · 엔드포인트 | 대략 금액 (USDC) |

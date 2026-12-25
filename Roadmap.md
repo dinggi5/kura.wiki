@@ -59,8 +59,21 @@ Kura는 **macOS에서 AI 에이전트가 Base 네트워크 USDC로 안전하게 
 
 ---
 
-## 5. 장기 검토 (`Backlog`)
+## 5. 마일스톤 `0.9.1` — 키체인 기준값 인증 · 스위스 그리드 UI 전면 개편 (완료 · `v0.9.1`)
 
-- **키체인 기준값 삭제·위조 내성 확인 및 데이터 보호 키체인 이전 ([#72](https://github.com/dinggi5/kura/issues/72))**: macOS 로그인 키체인 항목의 접근 경계를 점검하고 데이터 보호 키체인(Data Protection Keychain) 이전 가능성을 검토합니다.
+로컬 키체인 기준값의 삭제·위조 내성을 암호학적으로 보강하고, 큰 창 전체 화면과 앱 아이콘을 스위스 그리드 2단 체계로 전면 개편했습니다.
+
+| 영역 | 주요 성과 |
+| :--- | :--- |
+| **키체인 기준값 서명 · HMAC · DP Keychain** | `seal-anchor`를 계정 0 ECDSA 서명 + 체크포인트 키 커밋먼트(`AnchorV2`)로 승격하고, 장부·핀 기준점을 지갑 종속 `HMAC-SHA256`(`HEAD_V2`)으로 인증했습니다. 로그인 키체인 배타 재생성, 파일+키체인 동시 삭제 시 거래 내역 교차 차단, macOS Data Protection Keychain 우선·자동 승격 및 선택적 프로비저닝 프로파일 분리 서명 배선을 추가했습니다([#72](https://github.com/dinggi5/kura/issues/72)). |
+| **큰 창 셸 · 설정 · 도움말 · 백업 2단화** | 64px 흰 바탕 레일(`top-14` 헤어라인), 반응형 2단 `RailPage`(`<690px` 드롭다운 폴백), 설정 미저장 이탈 확인 및 하단 `Kura 종료`(`FINANCE_GATE` 연동), 2단 설정·도움말·백업 화면을 구축했습니다([#77](https://github.com/dinggi5/kura/issues/77)). |
+| **x402 서비스 2단 탐색 화면** | 좌측 레일에 `x402 서비스` 탭을 추가해 오프라인 정적 카탈로그 5카테고리 탐색·복사용 AI 프롬프트와 로컬 거래 기반 판매자 집계를 외부 자동 HTTP 요청 0건으로 제공합니다([#78](https://github.com/dinggi5/kura/issues/78)). |
+| **홈 · 거래 내역 · AI 연결 스위스 그리드** | 큰 창 홈을 카드 없는 단일 수직 축(눈썹·56px 히어로·오늘/자율/프로젝트 게이지·받기/보내기 모달·하단 주소/추가 토큰)으로 재구성했습니다. 거래 내역은 4열 좌측 축 정렬 표·인라인 상세 펼침·프로젝트 2단 목록·내보내기 프로젝트 연동을 적용했고, AI 연결은 2단 목록·3종 기본(`Antigravity · Claude Code · Codex` + 기타 AI)·최근 결제로 정리했습니다(420px 팝오버와 기존 등록 키 호환 유지)([#79](https://github.com/dinggi5/kura/issues/79)). |
+| **순백 스위스 앱 · 메뉴바 아이콘** | 앱 아이콘과 메뉴바 평상시 아이콘을 순백(`#FFFFFF`) 스퀘어클 + 토스 블루(`#3182F6`) 열쇠구멍 단독 실루엣으로 단순화하고 `.icns`·`.ico`·PNG·`docs/icon.png`·`.mcpb`를 동기화했습니다([#83](https://github.com/dinggi5/kura/issues/83)). |
+
+---
+
+## 6. 장기 검토 (`Backlog`)
+
 - **온체인 금고 연동 검토 ([#16](https://github.com/dinggi5/kura/issues/16))**: 큰 자금은 온체인 금고(자체 P-256 금고 또는 Base Safe + Allowance Module)에 분리 보관하고 주기별 한도 안에서만 로컬 Kura 지갑으로 충전하는 구조입니다.
 - **로컬 EVM 사후 잔액 차분 검증 ([#36](https://github.com/dinggi5/kura/issues/36))**: 온체인 금고 등 임의 컨트랙트 호출 도입 시 고정 블록 상태 스냅샷 기반 로컬 EVM 시뮬레이션을 재검토합니다.
