@@ -45,21 +45,22 @@ Kura는 **macOS에서 AI 에이전트가 Base 네트워크 USDC로 안전하게 
 
 ---
 
-## 4. 마일스톤 `0.9` — 킬러 유스케이스 · 자율 결제 정교화 · 마감 (진행 중)
+## 4. 마일스톤 `0.9` — 경로 전환 · 카탈로그 · 에이전트 확장 · 자율 결제 정교화 (완료 · `v0.9.0`)
 
-신규 사용자가 설치 후 첫 `x402` 결제에 닿는 마찰을 걷어내고, 매일 쓰는 자율 결제 정책을 에이전트·도메인 단위로 정교화합니다.
+신규 사용자가 설치 후 첫 `x402` 결제에 닿는 마찰을 걷어내고, 매일 쓰는 자율 결제 정책을 에이전트·도메인 단위로 정교화했습니다.
 
-| 영역 | 주요 계획 |
+| 영역 | 주요 성과 |
 | :--- | :--- |
-| **데이터 경로 `~/.kura` 전환** | 신규 설치는 `~/.kura`를 기본으로 사용하고, 기존 `~/.jigap` 사용자는 무중단 호환을 유지합니다([#64](https://github.com/dinggi5/kura/issues/64)). |
-| **에이전트 키 확장** | Claude 데스크톱(`.mcpb`)과 Cursor에도 에이전트 서명 키를 발급해 AI 예산·프로젝트 예산·자율 정책을 동일하게 적용합니다([#66](https://github.com/dinggi5/kura/issues/66)). |
-| **호스트·에이전트별 자율 결제** | 전역 자율 일일 한도, x402 `(origin, pay_to)` 결합 신뢰, 승인 창 명시적 신뢰 허용(자동 추가 중단), AI 예산 내 에이전트별 자율 건당 한도, IDN/Punycode 방어를 도입합니다([#67](https://github.com/dinggi5/kura/issues/67)). |
-| **검증된 x402 카탈로그 · 첫 결제 안내** | 라이브 검증된 Base `x402` 스타터 카탈로그를 오프라인 내장하고, `list_services` MCP 도구·AI 예산 추천 칩·첫 결제 프롬프트 안내를 제공합니다([#65](https://github.com/dinggi5/kura/issues/65)). |
-| **문서 · CSP · Homebrew CLI 마감** | 위키·문서 정합성, WebView strict CSP, Homebrew Cask `kura` CLI 자동 링크를 마무리합니다([#63](https://github.com/dinggi5/kura/issues/63)). |
+| **데이터 경로 `~/.kura` 전환** | 신규 설치 기본 경로를 `~/.kura`로 전환하고 기존 `~/.jigap` 무중단 호환, 앱 잠금 활성 폴더 고정, macOS 키체인 논리 키 기준점(v2)을 적용했습니다([#64](https://github.com/dinggi5/kura/issues/64)). |
+| **에이전트 키 5종+커스텀 확장** | 공식 5종(Antigravity · Claude Code · Codex · Claude 데스크톱 `.mcpb` · Cursor)과 사용자 지정 에이전트(`custom-<slug>`, 최대 32개) 서명 키 발급을 지원하고, `kura-mcp`의 `agents` 봉인 해시 검증 및 손상 키 차단을 동기화했습니다([#66](https://github.com/dinggi5/kura/issues/66)). |
+| **호스트·에이전트별 자율 결제** | 체인별 전역 자율 일일 한도(`auto_daily_usdc`)와 당일 자율 사용액(`auto_usdc`) 분리, x402 `(origin, pay_to)` 결합 신뢰와 승인 창 명시적 허용(자동 추가 중단), AI 예산 `auto_per_tx` 통합·무서버 검증기 확장, 정책 완화 시 세션 일괄 폐기, IDN/Punycode·와일드카드 차단을 도입했습니다([#67](https://github.com/dinggi5/kura/issues/67)). |
+| **검증된 x402 카탈로그 · 첫 결제 안내** | 라이브 HTTP 402 검증 7종(Exa Search · Exa Contents · BlockRun · AiSpace Venice · Pinata IPFS · WeatherXM · WeatherXM Testnet) 정적 카탈로그를 오프라인 내장하고, MCP `list_services` · CLI `kura services`, AI 예산 추천 칩, AI 연결 후 재시작·첫 결제 프롬프트 안내를 추가했습니다([#65](https://github.com/dinggi5/kura/issues/65)). |
+| **문서 · CSP · Homebrew CLI 마감** | 공개 문서 Base 지갑·합니다체 통일, 프로덕션 WebView strict CSP 및 `devCsp` 분리, 신규 설치 업데이트 자동 확인 기본 꺼짐 일치, Homebrew Cask `kura` CLI 자동 링크를 마무리했습니다([#63](https://github.com/dinggi5/kura/issues/63)). |
 
 ---
 
 ## 5. 장기 검토 (`Backlog`)
 
-- **온체인 금고 연동 검토 ([#16](https://github.com/dinggi5/kura/issues/16))**: 큰 자금은 온체인 금고(자체 P-256 금고 또는 Base Safe + Allowance Module)에 분리 보관하고 주기별 한도 안에서만 로컬 Kura 지갑으로 충전하는 구조
-- **로컬 EVM 사후 잔액 차분 검증 ([#36](https://github.com/dinggi5/kura/issues/36))**: 온체인 금고 등 임의 컨트랙트 호출 도입 시 고정 블록 상태 스냅샷 기반 로컬 EVM 시뮬레이션 재검토
+- **키체인 기준값 삭제·위조 내성 확인 및 데이터 보호 키체인 이전 ([#72](https://github.com/dinggi5/kura/issues/72))**: macOS 로그인 키체인 항목의 접근 경계를 점검하고 데이터 보호 키체인(Data Protection Keychain) 이전 가능성을 검토합니다.
+- **온체인 금고 연동 검토 ([#16](https://github.com/dinggi5/kura/issues/16))**: 큰 자금은 온체인 금고(자체 P-256 금고 또는 Base Safe + Allowance Module)에 분리 보관하고 주기별 한도 안에서만 로컬 Kura 지갑으로 충전하는 구조입니다.
+- **로컬 EVM 사후 잔액 차분 검증 ([#36](https://github.com/dinggi5/kura/issues/36))**: 온체인 금고 등 임의 컨트랙트 호출 도입 시 고정 블록 상태 스냅샷 기반 로컬 EVM 시뮬레이션을 재검토합니다.
