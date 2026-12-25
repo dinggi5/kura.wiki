@@ -39,7 +39,7 @@
 | **화면&nbsp;·&nbsp;아이콘** | 큰 창 64px 흰 레일 · 스위스 그리드 2단 레이아웃(홈 · 거래 내역 · x402 서비스 · AI 연결 · 설정 · 도움말 · 백업) + 420px 메뉴바 팝오버, 순백 스위스 열쇠구멍 앱·메뉴바 아이콘 |
 | **로컬&nbsp;데이터&nbsp;·&nbsp;무결성** | 기본 `~/.kura` (이전 `~/.jigap` 무중단 호환) · 계정 0 서명 키체인 기준값(`AnchorV2`) · 지갑 종속 HMAC-SHA256 체크포인트(`HEAD_V2`) · 동시 삭제 교차 차단 · macOS Data Protection Keychain 우선 경로 |
 | **결제&nbsp;표준** | `x402` · Base USDC (EIP-3009 · 페이실리테이터 가스 대납 · 오프라인 검증 스타터 카탈로그 7종 및 큰 창 `x402 서비스` 2단 탐색) |
-| **AI&nbsp;연결&nbsp;·&nbsp;CLI** | MCP 도구 7종 (`kura-mcp`, `list_services` 포함), 기본 UI 3종(Antigravity · Claude Code · Codex) + 기타 AI(기존 등록·연결된 Claude 데스크톱 `.mcpb` · Cursor 및 사용자 지정 `custom-<slug>` 최대 32개 호환 유지), Homebrew Cask 설치 시 `kura` CLI 자동 링크 |
+| **AI&nbsp;연결&nbsp;·&nbsp;CLI** | MCP 도구 7종 (`kura-mcp`, `list_services` 포함), UI 3종(Antigravity · Claude Code · Codex) + 기타 AI(사용자 지정 `custom-<slug>` 최대 32개; 기존 Claude 데스크톱·Cursor 봉인·위임장 백엔드 호환 유지), Homebrew Cask 설치 시 `kura` CLI 자동 링크 |
 | **자율&nbsp;결제&nbsp;통제** | 기본값 결제마다 비밀번호 승인; 자율 결제 시 체인별 전역 건당·하루 자율 한도, `(origin, pay_to)` 결합 명시 허용, AI 예산별 자율 건당 한도(`auto_per_tx`), IDN/Punycode 차단 강제 |
 | **결제&nbsp;검증&nbsp;·&nbsp;내보내기** | [무서버 Base 결제 검증기](https://dinggi5.github.io/kura/verify/) (정산·위임장·조달 영수증·SHA-256 브라우저 로컬 검증), 거래 CSV(프로젝트별 범위 연동) · 인쇄용 정산서 |
 | **자동&nbsp;검증** | `npm run check` (`tsc --noEmit` · 디자인 AST 규칙 · Rust `clippy -D warnings` · 전체 오프라인 단위 테스트 · Rust/JS 교차 벡터 검증 · 문서 검사) |
